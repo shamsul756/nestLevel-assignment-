@@ -26,10 +26,12 @@ function processInput(value: string | number | boolean) {
     }
 }
 
-function formatCoordinate(coordinate: readonly [number, number, string]) {
+function formatCoordinate(
+  coordinate: readonly [number, number, string]
+): string {
   const [latitude, longitude, locationName] = coordinate;
 
-  return `location: ${locationName} ($${latitude}, ${longitude})`;
+  return `Location: ${locationName} (${latitude}, ${longitude})`;
 }
 
 function concatenateArrays<T>(...arrays: T[][]):T[]{
@@ -63,7 +65,7 @@ const users = [
 ];
 
 class Employee {
-  public name: string;
+  protected name: string;
   private baseSalary: number;
 
   constructor(name: string, baseSalary: number) {
@@ -71,19 +73,24 @@ class Employee {
     this.baseSalary = baseSalary;
   }
 
-  getDetails() {
-    console.log(`Employee: ${this.name}, Base Salary: ${this.baseSalary}`);
+  getDetails(): string {
+    return `Employee: ${this.name}, Base Salary: ${this.baseSalary}`;
   }
 }
-class Manager extends Employee {
-  public department: string;
 
-  constructor(name: string, baseSalary: number, department: string) {
+class Manager extends Employee {
+  private department: string;
+
+  constructor(
+    name: string,
+    baseSalary: number,
+    department: string
+  ) {
     super(name, baseSalary);
     this.department = department;
   }
 
-  getRoleInfo() {
+  getRoleInfo(): string {
     return `Manager of ${this.department}: ${this.name}`;
   }
 }
